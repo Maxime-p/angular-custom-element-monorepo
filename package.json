@@ -1,0 +1,39 @@
+{
+  "name": "angular-custom-element-workspace",
+  "version": "1.0.0",
+  "description": "Angular Custom Elements Architecture with Micro-Frontends",
+  "private": true,
+  "workspaces": [
+    "monorepo",
+    "host/angular",
+    "host/react",
+    "host/native"
+  ],
+  "scripts": {
+    "install:all": "pnpm install && cd monorepo && pnpm install && cd ../host/angular && pnpm install && cd ../react && pnpm install && cd ../native && pnpm install && cd ../..",
+    "build:mfes": "cd monorepo && pnpm run build:mfes",
+    "serve:mfes": "cd monorepo && pnpm run serve:mfes",
+    "serve:shell": "cd monorepo && pnpm run serve:shell",
+    "serve:host:angular": "cd host/angular && pnpm start",
+    "serve:host:react": "cd host/react && pnpm run dev",
+    "serve:host:native": "cd host/native && pnpm run dev",
+    "start:all": "concurrently --names \"MFEs,Shell,Angular,React,Native\" -c \"bgBlue.bold,bgMagenta.bold,bgRed.bold,bgCyan.bold,bgYellow.bold\" \"pnpm run serve:mfes\" \"pnpm run serve:shell\" \"pnpm run serve:host:angular\" \"pnpm run serve:host:react\" \"pnpm run serve:host:native\"",
+    "start:with-angular": "concurrently --names \"MFEs,Shell,Angular\" -c \"bgBlue.bold,bgMagenta.bold,bgRed.bold\" \"pnpm run serve:mfes\" \"pnpm run serve:shell\" \"pnpm run serve:host:angular\"",
+    "start:with-react": "concurrently --names \"MFEs,Shell,React\" -c \"bgBlue.bold,bgMagenta.bold,bgCyan.bold\" \"pnpm run serve:mfes\" \"pnpm run serve:shell\" \"pnpm run serve:host:react\"",
+    "start:with-native": "concurrently --names \"MFEs,Shell,Native\" -c \"bgBlue.bold,bgMagenta.bold,bgYellow.bold\" \"pnpm run serve:mfes\" \"pnpm run serve:shell\" \"pnpm run serve:host:native\"",
+    "setup": "pnpm run install:all && pnpm run build:mfes",
+    "dev:mfes": "cd monorepo && pnpm run serve:mfes",
+    "dev:shell": "cd monorepo && pnpm run serve:shell",
+    "dev:host:angular": "cd host/angular && pnpm start",
+    "dev:host:react": "cd host/react && pnpm run dev",
+    "dev:host:native": "cd host/native && pnpm run dev",
+    "dev": "concurrently --names \"MFEs,Shell,Host\" -c \"bgBlue.bold,bgMagenta.bold,bgRed.bold\" \"pnpm run dev:mfes\" \"pnpm run dev:shell\" \"pnpm run dev:host\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}

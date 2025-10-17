@@ -1,0 +1,63 @@
+<div class="shell-container">
+  <h1>Shell Application</h1>
+  <p>This is the Shell app consuming MFE1 and MFE2 components directly (same workspace)</p>
+
+  <div class="mfe-section">
+    <h3>MFE1 Component Integration</h3>
+
+    <div class="control-panel">
+      <h4>🎮 Shell Controls for MFE1</h4>
+      <div class="button-group">
+        <button class="control-btn primary" (click)="resetMfe1Counter()">
+          🔄 Reset Counter
+        </button>
+        <button class="control-btn primary" (click)="setMfe1CounterTo10()">
+          🔢 Set to 10
+        </button>
+        <button class="control-btn primary" (click)="incrementMfe1By5()">
+          ➕ Add 5
+        </button>
+        <button class="control-btn info" (click)="getMfe1CounterValue()">
+          📊 Show Value
+        </button>
+      </div>
+    </div>
+
+    <mfe1-feature
+      message="Hello from Shell to MFE1"
+      (customEvent)="handleMfe1Event($event)">
+    </mfe1-feature>
+  </div>
+
+  <div class="mfe-section">
+    <h3>MFE2 TODO App Integration</h3>
+
+    <div class="control-panel">
+      <h4>🎮 Shell Controls for MFE2</h4>
+      <div class="button-group">
+        <button class="control-btn success" (click)="addQuickTodo()">
+          ⚡ Add Random Task
+        </button>
+        <button class="control-btn success" (click)="completeAllTodos()">
+          ✅ Complete All
+        </button>
+        <button class="control-btn warning" (click)="uncompleteAllTodos()">
+          ↩️ Uncomplete All
+        </button>
+        <button class="control-btn danger" (click)="clearAllTodos()">
+          🗑️ Clear All
+        </button>
+        <button class="control-btn info" (click)="showTodosStats()">
+          📊 Show Stats
+        </button>
+      </div>
+    </div>
+
+    <mfe2-feature
+      title="My Tasks (Shell → MFE2)"
+      (todosChanged)="handleTodosChanged($event)">
+    </mfe2-feature>
+  </div>
+
+  <router-outlet></router-outlet>
+</div>

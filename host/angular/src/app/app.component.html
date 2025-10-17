@@ -1,0 +1,386 @@
+<style>
+  :host {
+    --bright-blue: oklch(51.01% 0.274 263.83);
+    --electric-violet: oklch(53.18% 0.28 296.97);
+    --french-violet: oklch(47.66% 0.246 305.88);
+    --vivid-pink: oklch(69.02% 0.277 332.77);
+    --hot-red: oklch(61.42% 0.238 15.34);
+    --orange-red: oklch(63.32% 0.24 31.68);
+
+    --gray-900: oklch(19.37% 0.006 300.98);
+    --gray-700: oklch(36.98% 0.014 302.71);
+    --gray-400: oklch(70.9% 0.015 304.04);
+
+    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
+      180deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
+      90deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+    --pill-accent: var(--bright-blue);
+
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol";
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 {
+    font-size: 3.125rem;
+    color: var(--gray-900);
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: -0.125rem;
+    margin: 0;
+    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol";
+  }
+
+  p {
+    margin: 0;
+    color: var(--gray-700);
+  }
+
+  main {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-sizing: inherit;
+    position: relative;
+  }
+
+  .angular-logo {
+    max-width: 9.2rem;
+  }
+
+  .content {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  .content h1 {
+    margin-top: 1.75rem;
+  }
+
+  .content p {
+    margin-top: 1.5rem;
+  }
+
+  .divider {
+    width: 1px;
+    background: var(--red-to-pink-to-purple-vertical-gradient);
+    margin-inline: 0.5rem;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    --pill-accent: var(--bright-blue);
+    background: color-mix(in srgb, var(--pill-accent) 5%, transparent);
+    color: var(--pill-accent);
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    border-radius: 2.75rem;
+    border: 0;
+    transition: background 0.3s ease;
+    font-family: var(--inter-font);
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.4rem;
+    letter-spacing: -0.00875rem;
+    text-decoration: none;
+  }
+
+  .pill:hover {
+    background: color-mix(in srgb, var(--pill-accent) 15%, transparent);
+  }
+
+  .pill-group .pill:nth-child(6n + 1) {
+    --pill-accent: var(--bright-blue);
+  }
+  .pill-group .pill:nth-child(6n + 2) {
+    --pill-accent: var(--french-violet);
+  }
+  .pill-group .pill:nth-child(6n + 3),
+  .pill-group .pill:nth-child(6n + 4),
+  .pill-group .pill:nth-child(6n + 5) {
+    --pill-accent: var(--hot-red);
+  }
+
+  .pill-group svg {
+    margin-inline-start: 0.25rem;
+  }
+
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.73rem;
+    margin-top: 1.5rem;
+  }
+
+  .social-links path {
+    transition: fill 0.3s ease;
+    fill: var(--gray-400);
+  }
+
+  .social-links a:hover svg path {
+    fill: var(--gray-900);
+  }
+
+  @media screen and (max-width: 650px) {
+    .content {
+      flex-direction: column;
+      width: max-content;
+    }
+
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: var(--red-to-pink-to-purple-horizontal-gradient);
+      margin-block: 1.5rem;
+    }
+  }
+
+  .host-container {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .host-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .host-container p {
+    margin-bottom: 1rem;
+  }
+
+  .host-container .note {
+    font-weight: 600;
+    color: var(--hot-red);
+    margin-bottom: 1.5rem;
+  }
+
+  .host-container .loading,
+  .host-container .error {
+    margin: 2rem 0;
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+
+  .host-container .loading {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .host-container .error {
+    background: rgba(255, 0, 0, 0.1);
+    color: var(--gray-900);
+  }
+
+  .host-container .mfe-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .host-container .mfe-section {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex: 1 1 300px;
+  }
+
+  .host-container .mfe-section h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .host-container .spinner {
+    border: 4px solid var(--gray-400);
+    border-top: 4px solid var(--bright-blue);
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    animation: spin 1s linear infinite;
+    margin: 1rem auto;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .control-panel {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: rgba(240, 248, 255, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .control-panel h4 {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+    color: var(--gray-900);
+  }
+
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .control-btn {
+    flex: 1 1 auto;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .control-btn:active {
+    transform: translateY(1px);
+  }
+
+  .control-btn.primary {
+    background: var(--bright-blue);
+    color: white;
+  }
+
+  .control-btn.primary:hover {
+    background: color-mix(in srgb, var(--bright-blue) 10%, transparent);
+  }
+
+  .control-btn.success {
+    background: var(--green);
+    color: white;
+  }
+
+  .control-btn.success:hover {
+    background: color-mix(in srgb, var(--green) 10%, transparent);
+  }
+
+  .control-btn.warning {
+    background: var(--orange);
+    color: white;
+  }
+
+  .control-btn.warning:hover {
+    background: color-mix(in srgb, var(--orange) 10%, transparent);
+  }
+
+  .control-btn.danger {
+    background: var(--red);
+    color: white;
+  }
+
+  .control-btn.danger:hover {
+    background: color-mix(in srgb, var(--red) 10%, transparent);
+  }
+
+  .control-btn.info {
+    background: var(--gray-300);
+    color: var(--gray-900);
+  }
+
+  .control-btn.info:hover {
+    background: color-mix(in srgb, var(--gray-300) 10%, transparent);
+  }
+</style>
+
+<div class="host-container">
+  <h1>Host Application</h1>
+  <p>This is an isolated Host app loading MFE Custom Elements from static servers</p>
+  <p class="note">⚠️ This app loads custom elements dynamically via HTTP (production-like scenario)</p>
+
+  <div *ngIf="!mfesLoaded && !loadingError" class="loading">
+    <p>Loading micro-frontends...</p>
+    <div class="spinner"></div>
+  </div>
+
+  <div *ngIf="loadingError" class="error">
+    <p>{{ loadingError }}</p>
+    <p>To fix this, run the following commands in the monorepo directory:</p>
+    <code>nx run mfe1:build && nx run mfe1:serve-static</code> (port 4201)
+    <br/>
+    <code>nx run mfe2:build && nx run mfe2:serve-static</code> (port 4202)
+  </div>
+
+  <div *ngIf="mfesLoaded" class="mfe-container">
+    <div class="mfe-section">
+      <h3>MFE1 Custom Element</h3>
+      <div class="control-panel">
+        <h4>🎮 Host Controls for MFE1</h4>
+        <div class="button-group">
+          <button class="control-btn primary" (click)="resetMfe1Counter()">🔄 Reset Counter</button>
+          <button class="control-btn primary" (click)="setMfe1CounterTo10()">🔢 Set to 10</button>
+          <button class="control-btn primary" (click)="incrementMfe1By5()">➕ Add 5</button>
+          <button class="control-btn info" (click)="getMfe1CounterValue()">📊 Show Value</button>
+        </div>
+      </div>
+      <mfe1-feature
+        #mfe1Feature
+        message="Hello from Host to MFE1"
+        (customEvent)="handleMfe1Event($event)">
+      </mfe1-feature>
+    </div>
+
+    <div class="mfe-section">
+      <h3>MFE2 TODO App (Custom Element)</h3>
+      <div class="control-panel">
+        <h4>🎮 Host Controls for MFE2</h4>
+        <div class="button-group">
+          <button class="control-btn success" (click)="addQuickTodo()">⚡ Add Random Task</button>
+          <button class="control-btn success" (click)="completeAllTodos()">✅ Complete All</button>
+          <button class="control-btn warning" (click)="uncompleteAllTodos()">↩️ Uncomplete All</button>
+          <button class="control-btn danger" (click)="clearAllTodos()">🗑️ Clear All</button>
+          <button class="control-btn info" (click)="showTodosStats()">📊 Show Stats</button>
+        </div>
+      </div>
+      <mfe2-feature
+        #mfe2Feature
+        title="Host Tasks (HTTP Loading)"
+        (todosChanged)="handleTodosChanged($event)">
+      </mfe2-feature>
+    </div>
+  </div>
+</div>
+
+<router-outlet />

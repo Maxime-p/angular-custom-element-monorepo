@@ -1,0 +1,8 @@
+autoInstallPeers: true
+
+onlyBuiltDependencies:
+  - esbuild
+  - lmdb
+  - nx
+
+strictPeerDependencies: false
